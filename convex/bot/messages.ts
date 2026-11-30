@@ -320,3 +320,23 @@ export const pickupExpired = (address: string) =>
   text(
     `Seu pedido de recolhimento em ${address} completou 15 dias sem confirmação e saiu do mapa. Se os itens ainda estiverem na calçada, faça um novo pedido.`,
   );
+
+/** The agency committed to a forecast: tell every citizen with a report there. */
+export function forecastCommitted(
+  occurrence: { summary: string; address: string },
+  window: string,
+  link: string,
+): OutgoingMessage {
+  return text(
+    [
+      "Novidade sobre um problema que você relatou em Apucarana pelo Fiscaliz.ai:",
+      "",
+      occurrence.summary,
+      `Local: ${occurrence.address}`,
+      "",
+      `Previsão de atendimento: ${window}.`,
+      "É uma previsão do órgão responsável, não uma garantia.",
+      `Ver ocorrência: ${link}`,
+    ].join("\n"),
+  );
+}
