@@ -171,7 +171,7 @@ export function AgencyQueueView({
         </Card>
       )}
 
-      {slug === "servicos-publicos" && <PickupQueue />}
+      {agency.slug === "servicos-publicos" && <PickupQueue />}
     </Page>
   );
 }
